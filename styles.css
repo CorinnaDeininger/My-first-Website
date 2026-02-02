@@ -1,0 +1,269 @@
+/* CSS Reset */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	vertical-align: baseline;
+}
+html, body {
+	height: 100%;
+}
+article, aside, details, figcaption, figure,
+footer, header, hgroup, main, menu, nav, section {
+	display: block;
+}
+ol, ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; height: auto; }
+button, input, select, textarea { font: inherit; }
+
+/* Fonts - place font files in a fonts/ folder alongside this css.
+   Provide AktivGrotesk-Regular.woff2 and AktivGrotesk-Light.woff2 (or adjust filenames). */
+@font-face {
+	font-family: "Aktiv Grotesk";
+	src: local("Aktiv Grotesk Regular"), url("fonts/AktivGrotesk-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Aktiv Grotesk";
+	src: local("Aktiv Grotesk Light"), url("fonts/AktivGrotesk-Light.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Global */
+body {
+	font-family: "Aktiv Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	color: #111;
+	line-height: 1.4;
+	background: #fff;
+}
+
+/* Centered container used in header */
+.container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* Header - fixed */
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	background: #C4E0FE;
+	z-index: 50;
+	box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+header .container {
+	display: flex;
+	align-items: center; /* vertically center */
+	justify-content: space-between;
+	height: 100px; /* header height */
+}
+
+/* avoid content being hidden under fixed header */
+body {
+	padding-top: 80px; /* equals header height */
+}
+
+/* Logo sizing */
+header img {
+	height: 70px;
+	width: auto;
+	display: block;
+	align-self: center; /* ensure vertical centering inside the header flex container */
+	margin-top: 0;
+	margin-bottom: 0;
+	transform: translateX(20px);
+}
+
+/* Navigation */
+nav ul {
+	display: flex;
+	gap: 28px;
+	align-items: center;
+	transform: translateX(-20px);
+}
+nav a {
+	font-size: 25px;
+	font-weight: 400;
+	color: #06122a;
+	transition: font-weight .15s ease, transform .12s ease;
+}
+nav a:hover,
+nav a:focus {
+	font-weight: 700; /* make it "fat" on hover */
+}
+
+/* Hero (first section after header) */
+body > section:first-of-type {
+	min-height: calc(100vh - 80px); /* full viewport minus header */
+	background-image: url("images/2.webp");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: #000000;
+	padding: 40px 20px;
+}
+
+/* Headline sizes - Aktiv Grotesk light for headings */
+h1, h3, h4 {
+	font-family: "Aktiv Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	font-weight: 300; /* light */
+	color: #06122a;
+	margin-bottom: 1rem;
+}
+h2 {
+	font-family: "Aktiv Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	font-weight: 700; /* bold */
+	color: #06122a;
+	margin-bottom: 1rem;
+}
+h1 {
+	font-size: 100px;
+	letter-spacing: -0.02em;
+	line-height: 0.95;
+	color: #ffffff; /* hero headline white */
+	/* layered text-shadow for depth and legibility over the hero image */
+	text-shadow:
+		0 1px 0 rgba(0,0,0,0.65),    /* crisp dark edge */
+		0 6px 18px rgba(2,8,20,0.55), /* soft deep shadow */
+		0 2px 6px rgba(2,8,20,0.35);  /* mid blur */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+h2 {
+	font-size: 30px;
+	color: #06122a;
+}
+
+/* calculated h3 and h4 based on h1 (100px) and h2 (40px) */
+h3 { font-size: 70px; } /* average of 100 and 40 */
+h4 { font-size: 55px; } /* average of 40 and 70 */
+
+/* About section */
+#about {
+	padding: 50px 80px;
+	background: #fff;
+}
+#about h2 { margin-bottom: 24px; }
+#about p {
+	font-size: 25px;
+	font-weight: 400;
+	max-width: 75%; /* make paragraphs 50% width */
+	margin-bottom: 1rem;
+	color: #222;
+}
+/* Projects grid */
+#projekte {
+	padding: 50px 80px;
+	background: #fff;
+}
+
+/* grid layout: 4 columns, equal heights */
+#projekte {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px;
+	align-items: stretch;
+}
+
+/* each project item */
+#projekte figure {
+	margin: 0;
+	position: relative;
+	overflow: hidden;
+	height: 300px; /* equal height for all grid items */
+	display: block;
+}
+#projekte figure img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* label that slides up on hover */
+#projekte figcaption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	transform: translateY(100%);
+	background: #002C5C;
+	color: #fff;
+	padding: 14px 12px;
+	text-align: center;
+	transition: transform .32s cubic-bezier(.2,.9,.2,1);
+	font-size: 18px;
+}
+#projekte figure:hover figcaption,
+#projekte figure:focus-within figcaption {
+	transform: translateY(0);
+}
+
+/* Move h2 inside the #projekte section */
+#projekte h2 {
+	margin-bottom: 24px;
+	grid-column: span 4; /* make h2 span all columns */
+	
+}
+
+/* Footer */
+footer {
+	background: #C4E0FE;
+	padding: 28px 20px;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+}
+footer a { color: #06122a; font-size: 16px; }
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+	#projekte { grid-template-columns: repeat(3, 1fr); }
+	#projekte figure { height: 260px; }
+	h1 { font-size: 84px; }
+	h3 { font-size: 58px; }
+	h4 { font-size: 44px; }
+}
+@media (max-width: 900px) {
+	.container { padding: 0 16px; }
+	#projekte { grid-template-columns: repeat(2, 1fr); }
+	#projekte figure { height: 220px; }
+	#about p { max-width: 100%; } /* allow full width on small screens */
+	nav ul { gap: 18px; }
+}
+@media (max-width: 480px) {
+	header .container { height: 64px; }
+	body { padding-top: 64px; }
+	nav a { font-size: 18px; }
+	h1 { font-size: 44px; line-height: 1.05; color: #ffffff; }
+	h2 { font-size: 28px; }
+	#projekte { grid-template-columns: 1fr; }
+	#projekte figure { height: 220px; }
+}
